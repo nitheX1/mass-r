@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Massör Premium | Şifanın Sanatı</title>
+    <meta name="description" content="Lüks masaj deneyimi ve profesyonel terapistlerimizle bedeninizi ve ruhunuzu dinlendirin. Koyu yeşil temalı, modern ve huzurlu bir ortam.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="main-nav">
+        <div class="container nav-content">
+            <div class="logo">
+                MAS<span>SÖR.</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#hero">Anasayfa</a></li>
+                <li><a href="#methods">Hizmetler</a></li>
+                <li><a href="#pricing">Fiyatlar</a></li>
+                <li><a href="#why-us">Hakkımızda</a></li>
+                <li><a href="#appointment">Randevu</a></li>
+            </ul>
+            <a href="https://wa.me/905304827798" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> İletişim</a>
+            <div class="mobile-menu-btn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Slider -->
+    <section id="hero">
+        <div class="hero-slider">
+            <div class="slide active" style="background-image: url('assets/img/hero1.png');"></div>
+            <div class="slide" style="background-image: url('assets/img/hero2.png');"></div>
+            <div class="slide" style="background-image: url('assets/img/hero3.png');"></div>
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content container">
+            <h1 class="fade-in">ŞİFANIN</h1>
+            <h2 class="fade-in delay-1">SANATI</h2>
+            <p class="fade-in delay-2">Modern dünyanın gürültüsünden uzaklaşın. En yüksek kalitede yağlar ve ustalıkla işlenen tekniklerle saf huzuru keşfedin.</p>
+            <div class="hero-btns fade-in delay-3">
+                <a href="#methods" class="btn btn-primary">MENÜYÜ KEŞFET</a>
+                <a href="#appointment" class="btn btn-secondary">RANDEVU AL</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse"></div>
+        </div>
+    </section>
+
+    <!-- Massage Methods Section -->
+    <section id="methods" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="subtitle">DENEYİMLEYİN</span>
+                <h2 class="title">Masaj Yöntemleri</h2>
+            </div>
+            <div class="methods-grid">
+                <!-- Method 1 -->
+                <div class="method-card" onclick="openMethod('swedish')">
+                    <div class="method-img">
+                        <img src="assets/img/method1.png" alt="İsveç Masajı">
+                        <div class="method-overlay">
+                            <span>Detayı Gör</span>
+                        </div>
+                    </div>
+                    <h3>İsveç Masajı</h3>
+                    <p>Klasik dairesel hareketlerle kas gerginliğini azaltır ve kan sirkülasyonunu hızlandırır.</p>
+                </div>
+                <!-- Method 2 -->
+                <div class="method-card" onclick="openMethod('aromatherapy')">
+                    <div class="method-img">
+                        <img src="assets/img/aromatherapy.png" alt="Aromaterapi">
+                        <div class="method-overlay">
+                            <span>Detayı Gör</span>
+                        </div>
+                    </div>
+                    <h3>Aromaterapi</h3>
+                    <p>Özel bitkisel yağların kokusu ve dokunuşuyla zihinsel ve bedensel rahatlama.</p>
+                </div>
+                <!-- Method 3 -->
+                <div class="method-card" onclick="openMethod('deep-tissue')">
+                    <div class="method-img">
+                        <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?q=80&w=800&auto=format&fit=crop" alt="Derin Doku Masajı">
+                        <div class="method-overlay">
+                            <span>Detayı Gör</span>
+                        </div>
+                    </div>
+                    <h3>Derin Doku</h3>
+                    <p>Kasın alt katmanlarına baskı yaparak kronikleşmiş ağrıları ve tutulmaları çözer.</p>
+                </div>
+                <!-- Method 4 -->
+                <div class="method-card" onclick="openMethod('hot-stone')">
+                    <div class="method-img">
+                        <img src="assets/img/hotstone.png" alt="Sıcak Taş Masajı">
+                        <div class="method-overlay">
+                            <span>Detayı Gör</span>
+                        </div>
+                    </div>
+                    <h3>Sıcak Taş Masajı</h3>
+                    <p>Isıtılmış volkanik taşların enerjisiyle derin kas gevşemesi ve huzur.</p>
+                </div>
+                <!-- Method 5 -->
+                <div class="method-card" onclick="openMethod('bali')">
+                    <div class="method-img">
+                        <img src="assets/img/bali.png" alt="Bali Masajı">
+                        <div class="method-overlay">
+                            <span>Detayı Gör</span>
+                        </div>
+                    </div>
+                    <h3>Bali Masajı</h3>
+                    <p>Geleneksel tekniklerle enerji akışını dengeleyen, vücudu ve ruhu tazeleyen terapi.</p>
+                </div>
+                <!-- Method 6 -->
+                <div class="method-card" onclick="openMethod('thai')">
+                    <div class="method-img">
+                        <img src="assets/img/thai.png" alt="Thai Masajı">
+                        <div class="method-overlay">
+                            <span>Detayı Gör</span>
+                        </div>
+                    </div>
+                    <h3>Thai Masajı</h3>
+                    <p>Vücut esnekliğini artıran, enerji hatlarını açan ve yoga benzeri germeler içeren kadim teknik.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Method Modal (Glassmorphism) -->
+        <div id="method-modal" class="modal">
+            <div class="modal-content glass">
+                <span class="close-modal">&times;</span>
+                <div id="modal-body">
+                    <!-- Dynamic content injected here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="section bg-light-green">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="subtitle">SEÇENEKLER</span>
+                <h2 class="title">Fiyat Listesi & Paketler</h2>
+            </div>
+            
+            <div class="pricing-grid">
+                <!-- Single Sessions -->
+                <div class="pricing-card glass">
+                    <h3>Tek Seanslar</h3>
+                    <ul class="price-list">
+                        <li><span>İsveç Masajı (60 dk)</span> <strong>850 TL</strong></li>
+                        <li><span>Aromaterapi (60 dk)</span> <strong>950 TL</strong></li>
+                        <li><span>Derin Doku (50 dk)</span> <strong>1100 TL</strong></li>
+                        <li><span>Sıcak Taş (70 dk)</span> <strong>1250 TL</strong></li>
+                        <li><span>Bali Masajı (60 dk)</span> <strong>1000 TL</strong></li>
+                    </ul>
+                    <a href="#appointment" class="btn btn-secondary" style="width: 100%; margin-top: 20px;">RANDEVU AL</a>
+                </div>
+
+                <!-- Popular Package -->
+                <div class="pricing-card glass feature">
+                    <div class="badge">EN ÇOK TERCİH EDİLEN</div>
+                    <h3>Yenilenme Paketi</h3>
+                    <div class="price-tag">3.500 <span>TL</span></div>
+                    <ul class="package-features">
+                        <li><i class="fas fa-check"></i> 5 Seans Karışık Masaj</li>
+                        <li><i class="fas fa-check"></i> %15 Daha Ekonomik</li>
+                        <li><i class="fas fa-check"></i> 3 Ay Geçerlilik Süresi</li>
+                        <li><i class="fas fa-check"></i> Ücretsiz Bitki Çayı İkramı</li>
+                    </ul>
+                    <a href="#appointment" class="btn btn-primary" style="width: 100%; margin-top: 20px;">PAKETİ SATIN AL</a>
+                </div>
+
+                <!-- Premium Package -->
+                <div class="pricing-card glass">
+                    <h3>VIP Terapi Paketi</h3>
+                    <div class="price-tag">6.250 <span>TL</span></div>
+                    <ul class="package-features">
+                        <li><i class="fas fa-check"></i> 10 Seans Karışık Masaj</li>
+                        <li><i class="fas fa-check"></i> %25 Daha Ekonomik</li>
+                        <li><i class="fas fa-check"></i> 6 Ay Geçerlilik Süresi</li>
+                        <li><i class="fas fa-check"></i> Kişiye Özel Yağ Seçimi</li>
+                    </ul>
+                    <a href="#appointment" class="btn btn-secondary" style="width: 100%; margin-top: 20px;">DETAYLI BİLGİ</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us Section -->
+    <section id="why-us" class="section">
+        <div class="container">
+            <div class="why-container" style="margin-bottom: 80px;">
+                <div class="why-img">
+                    <img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?q=80&w=800&auto=format&fit=crop" alt="Premium Spa">
+                    <div class="glass-badge">10 Yıllık Deneyim</div>
+                </div>
+                <div class="why-content">
+                    <span class="subtitle">NEDEN BİZ?</span>
+                    <h2 class="title" style="margin-bottom: 25px;">Sadece Bir Masaj Değil, <br>Bir Yaşam Biçimi</h2>
+                    <p style="margin-bottom: 25px;">Sıradan masaj salonlarının aksine, biz her seansı kişiselleştirilmiş bir şifa yolculuğu olarak görüyoruz. Bedeninizin ihtiyacı olanı dinliyor ve ruhunuzu dinlendirecek en doğru tekniği uyguluyoruz.</p>
+                    <div class="why-list-grid">
+                        <div class="why-card glass">
+                            <i class="fas fa-gem"></i>
+                            <h4>Premium Kalite</h4>
+                            <p>Dünyanın en iyi bölgelerinden seçilmiş %100 organik yağlar.</p>
+                        </div>
+                        <div class="why-card glass">
+                            <i class="fas fa-user-md"></i>
+                            <h4>Sertifikalı Terapistler</h4>
+                            <p>En az 5 yıl deneyime sahip uzman profesyonel ekip.</p>
+                        </div>
+                        <div class="why-card glass">
+                            <i class="fas fa-shield-alt"></i>
+                            <h4>Hijyen ve Gizlilik</h4>
+                            <p>Sterilize VIP odalar ve tam mahremiyet garantisi.</p>
+                        </div>
+                        <div class="why-card glass">
+                            <i class="fas fa-magic"></i>
+                            <h4>Kişiye Özel Terapi</h4>
+                            <p>Yorgunluk seviyenize göre şekillenen özel programlar.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trust Stats -->
+            <div class="stats-grid">
+                <div class="stat-item glass">
+                    <span class="stat-num">5000+</span>
+                    <span class="stat-label">Mutlu Misafir</span>
+                </div>
+                <div class="stat-item glass">
+                    <span class="stat-num">15+</span>
+                    <span class="stat-label">Uzman Terapist</span>
+                </div>
+                <div class="stat-item glass">
+                    <span class="stat-num">%100</span>
+                    <span class="stat-label">Müşteri Memnuniyeti</span>
+                </div>
+                <div class="stat-item glass">
+                    <span class="stat-num">24/7</span>
+                    <span class="stat-label">Destek & Randevu</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="section bg-dark-green">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="subtitle">YORUMLAR</span>
+                <h2 class="title">Müşterilerimiz Ne Diyor?</h2>
+            </div>
+            <div class="reviews-grid" id="reviews-container">
+                <!-- Reviews injected here -->
+            </div>
+            <div class="text-center" style="margin-top: 50px;">
+                <button class="btn btn-secondary" onclick="openReviewModal()">YORUM YAP</button>
+            </div>
+        </div>
+
+        <!-- Review Modal -->
+        <div id="review-modal" class="modal">
+            <div class="modal-content glass">
+                <span class="close-review-modal close-modal">&times;</span>
+                <div class="section-header">
+                    <h2 class="title" style="font-size: 1.5rem;">Yorumunuzu Paylaşın</h2>
+                </div>
+                <form id="review-form">
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label>Ad Soyad</label>
+                        <input type="text" id="review-name" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label>Yorumunuz</label>
+                        <textarea id="review-text" rows="4" required></textarea>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label>Puan (1-5)</label>
+                        <select id="review-stars">
+                            <option value="5">5 Yıldız</option>
+                            <option value="4">4 Yıldız</option>
+                            <option value="3">3 Yıldız</option>
+                            <option value="2">2 Yıldız</option>
+                            <option value="1">1 Yıldız</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">GÖNDER</button>
+                </form>
+            </div>
+        </div>
+    </section>
+        </div>
+    </section>
+
+    <!-- Appointment Section -->
+    <section id="appointment" class="section">
+        <div class="container">
+            <div class="appointment-panel glass">
+                <div class="section-header">
+                    <span class="subtitle">REZERVASYON</span>
+                    <h2 class="title">Hemen Randevu Alın</h2>
+                </div>
+                <form id="appointment-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="name">Ad Soyad</label>
+                            <input type="text" id="name" placeholder="İsminizi giriniz" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Telefon</label>
+                            <input type="tel" id="phone" placeholder="05xx xxx xx xx" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="date">Tarih</label>
+                            <input type="date" id="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="time">Saat</label>
+                            <select id="time" required>
+                                <option value="" disabled selected>Seçiniz</option>
+                                <option value="10:00">10:00</option>
+                                <option value="11:00">11:00</option>
+                                <option value="12:00">12:00</option>
+                                <option value="13:00">13:00</option>
+                                <option value="14:00">14:00</option>
+                                <option value="15:00">15:00</option>
+                                <option value="16:00">16:00</option>
+                                <option value="17:00">17:00</option>
+                                <option value="18:00">18:00</option>
+                                <option value="19:00">19:00</option>
+                                <option value="20:00">20:00</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="massage-type">Masaj Türü</label>
+                            <select id="massage-type" required>
+                                <option value="" disabled selected>Seçiniz</option>
+                                <option value="swedish">İsveç Masajı</option>
+                                <option value="aromatherapy">Aromaterapi</option>
+                                <option value="deep-tissue">Derin Doku</option>
+                                <option value="hot-stone">Sıcak Taş</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-submit">RANDEVU OLUŞTUR</button>
+                </form>
+                <div id="form-message"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col about">
+                <div class="logo">MAS<span>SÖR.</span></div>
+                <p>Bedensel ve zihinsel dengenizi yeniden kazanmanız için buradayız. Şifanın sanata dönüştüğü yer.</p>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/massagebyanil/" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Hızlı Menü</h3>
+                <ul>
+                    <li><a href="#hero">Anasayfa</a></li>
+                    <li><a href="#methods">Hizmetler</a></li>
+                    <li><a href="#pricing">Fiyatlar</a></li>
+                    <li><a href="#appointment">Randevu</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>İletişim</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Masaj Mah. Sağlık Sok. No:5, Şişli/İstanbul</p>
+                <p><i class="fas fa-phone"></i> +90 530 482 77 98</p>
+                <p><i class="fas fa-envelope"></i> info@massor.com</p>
+            </div>
+            <div class="footer-col">
+                <h3>Yasal</h3>
+                <ul>
+                    <li><a href="#">Kullanım Koşulları</a></li>
+                    <li><a href="#">KVKK Aydınlatma Metni</a></li>
+                    <li><a href="#">İptal & İade Şartları</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Massör Premium. Tüm Hakları Saklıdır.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+</body>
+</html>
