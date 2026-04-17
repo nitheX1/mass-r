@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Los Santos EMS · Secure Portal</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav class="navbar">
+    <a href="#" class="navbar-logo">
+      <div class="navbar-logo-text">
+        <span class="nl-top">LS · EMS</span>
+        <span class="nl-bot">Los Santos Emergency Medical Services</span>
+      </div>
+    </a>
+    <ul class="navbar-links">
+      <li><a href="#hakkinda">Hakkımızda</a></li>
+      <li><a href="#kurallar">Kurallar</a></li>
+      <li><a href="#personnel">Kadro</a></li>
+      <li><a href="#duyurular">Duyurular</a></li>
+      <li><a href="#galeri">Galeri</a></li>
+      <li><a href="#basvuru">Başvuru</a></li>
+      <li><a href="#mesai">Mesai Takibi</a></li>
+    </ul>
+
+    <div id="navbar-auth">
+      <button class="navbar-auth-btn outline" onclick="openAuthModal('login')">Giriş Yap</button>
+      <button class="navbar-auth-btn" onclick="openAuthModal('register')">Hesap Oluştur</button>
+    </div>
+
+    <div id="navbar-user" style="display:none; align-items:center; gap:15px;">
+      <span class="navbar-username" id="navbar-username-text"></span>
+      <button class="navbar-auth-btn outline" onclick="authLogout()"
+        style="padding: 5px 12px; font-size: 9px;">ÇIKIŞ</button>
+    </div>
+  </nav>
+
+  <!-- ── HEADER ── -->
+  <header>
+    <div class="header-inner">
+      <div class="badge">FiveM Roleplay · Los Santos</div>
+      <h1>Los Santos<br><span>EMS</span></h1>
+      <p class="subtitle">Emergency Medical Department</p>
+      <div class="divider"></div>
+      <a href="#basvuru" class="cta">
+        <span class="cross-icon"></span>
+        Discord'a Katıl
+      </a>
+    </div>
+    <div class="scroll-hint">
+      <span>EMS Keşfet</span>
+      <div class="scroll-line"></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ── ABOUT ── -->
+    <section id="hakkinda" class="about">
+      <div class="about-text">
+        <div class="section-label">Biz Kimiz</div>
+        <h2 class="section-title">Şehrin Kalbi Burada Atıyor</h2>
+        <p>Los Santos <strong>Emergency Medical Department</strong>, şehrin her köşesinde 7/24 kesintisiz hizmet veren,
+          en modern tıbbi ekipmanlarla donatılmış profesyonel bir kurtarma ekibidir.</p>
+        <p>Amacımız sadece hayat kurtarmak değil, aynı zamanda Los Santos halkına güven ve huzur aşılamaktır. Her
+          saniyenin altın değerinde olduğu bu meslekte, disiplin ve hız en büyük önceliğimizdir.</p>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-num">7/24</div>
+          <div class="stat-label">Aktif Hizmet</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">500+</div>
+          <div class="stat-label">Günlük Müdahale</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">3DK</div>
+          <div class="stat-label">Yanıt Süresi</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Profesyonellik</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── RULES ── -->
+    <section id="kurallar" class="rules-section">
+      <div class="section-label">Protokol</div>
+      <h2 class="section-title">Temel Hizmet Kuralları</h2>
+      <div class="rules-list">
+        <div class="rule-item">
+          <div class="rule-num">01</div>
+          <div class="rule-body">
+            <strong>Disiplin ve Davranış</strong>
+            <p>Tüm personeller, hiyerarşiye tam uyum sağlamalı ve hem meslektaşlarına hem de vatandaşlara karşı etik ve
+              saygılı davranmalıdır.</p>
+          </div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-num">02</div>
+          <div class="rule-body">
+            <strong>Sahne Güvenliği</strong>
+            <p>Bir yaralıya müdahale etmeden önce çevre güvenliğinden emin olunması hayati önem taşır.</p>
+          </div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-num">03</div>
+          <div class="rule-body">
+            <strong>Tıbbi Tarafsızlık</strong>
+            <p>EMS personeli kim olduğuna bakmaksızın her yaralıya eşit ve profesyonel müdahale eder.</p>
+          </div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-num">04</div>
+          <div class="rule-body">
+            <strong>Araç Kullanımı</strong>
+            <p>EMS araçları güvenli sürülmeli, trafik kuralları ihlal edilmemeli ve araçlar sadece resmi görev amacıyla
+              kullanılmalıdır.</p>
+          </div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-num">05</div>
+          <div class="rule-body">
+            <strong>Hızlı Müdahale</strong>
+            <p>İhbar alındığı andan itibaren en güvenli ve hızlı rota ile sahaya ulaşım sağlanmalıdır. Her saniye
+              değerlidir.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── PERSONNEL LIST ── -->
+    <section id="personnel" class="personnel-section">
+      <div class="section-label">Kadro</div>
+      <h2 class="section-title">Personel Listesi</h2>
+      
+      <div id="personnel-container">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ── ANNOUNCEMENTS ── -->
+    <section id="duyurular" class="announce-section">
+      <div class="announce-header">
+        <div>
+          <div class="section-label">Merkez</div>
+          <h2 class="section-title">Güncel Duyurular</h2>
+        </div>
+        <button class="announce-post-btn" onclick="openPostModal()">Duyuru Paylaş</button>
+      </div>
+      <div class="announce-grid" id="announcement-list">
+        <!-- JS Managed Content -->
+      </div>
+    </section>
+
+    <!-- ── GALLERY ── -->
+    <section id="galeri" class="gallery-section">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom: 20px;">
+        <div>
+          <div class="section-label">Aktif Birimler</div>
+          <h2 class="section-title" style="margin:0">Saha Operasyonları</h2>
+        </div>
+        <button class="announce-post-btn" onclick="openGalleryModal()">Fotoğraf Ekle</button>
+      </div>
+      <div class="gallery-scroll-wrapper">
+        <button class="gallery-arrow left" onclick="galleryScroll(-1)" aria-label="Geri">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+        <button class="gallery-arrow right" onclick="galleryScroll(1)" aria-label="İleri">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
+        <div class="gallery-track" id="gallery-grid">
+          <!-- Dinamik olarak yüklenecektir -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ── APPLICATION ── -->
+    <section id="basvuru" class="apply-section">
+      <div class="apply-grid">
+        <div class="apply-info">
+          <div class="section-label" style="color:var(--red); letter-spacing: 2px;">SENDE ARAMIZA KATIL</div>
+          <h2 class="section-title" style="font-size: 60px; line-height: 1; margin-bottom: 40px;">BAŞVURU FORMU</h2>
+          <p>Los Santos EMS ekibine katılmak mı istiyorsun? Aşağıdaki formu doldur, başvurun Discord üzerinden ekibimize
+            iletilsin.</p>
+          <p>Başvurunun değerlendirmeye alınması için tüm alanları eksiksiz doldurman gerekmektedir.</p>
+          <div class="req-list">
+            <div class="req-item">En az 18 yaşında olmalısın</div>
+            <div class="req-item">Aktiflik göstermeyen personelin rozeti, yönetim tarafından geçici veya kalıcı olarak
+              geri alınacaktır.</div>
+            <div class="req-item">Discord hesabın aktif olmalı</div>
+            <div class="req-item">Roleplay kurallarını kabul etmelisin</div>
+            <div class="req-item">EMS rolünü ciddiye almalısın</div>
+            <div class="req-item">Başvurun en geç 1 gün içinde incelenir</div>
+            <div class="req-item">Başvurunun sonucu Discord üzerinden bildirilir</div>
+            <div class="req-item">Başarılar dileriz.</div>
+          </div>
+        </div>
+        <div class="form-fields">
+          <div class="form-group">
+            <label class="form-label">Karakter Adı Soyadı</label>
+            <input type="text" id="f-name" class="form-input" placeholder="John Doe">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Gerçek Yaşın</label>
+            <input type="number" id="f-age" class="form-input" placeholder="18">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Discord Kullanıcı Adı</label>
+            <input type="text" id="f-discord" class="form-input" placeholder="kullanici#0000">
+          </div>
+          <div class="form-group">
+            <label class="form-label">İstediğin Pozisyon</label>
+            <select id="f-rank" class="form-input">
+              <option value="">Seç...</option>
+              <option value="Asistan Doktor">Asistan Doktor</option>
+              <option value="Doktor">Doktor</option>
+              <option value="Stajyer">Stajyer</option>
+              <option value="Paramedik">Paramedik</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Roleplay Tecrüben</label>
+            <textarea id="f-exp" class="form-input" style="height: 100px; resize: none;"
+              placeholder="Daha önce hangi sunucularda oynadın, ne kadar tecrüben var?"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Neden EMS'e Katılmak İstiyorsun?</label>
+            <textarea id="f-why" class="form-input" style="height: 120px; resize: none;"
+              placeholder="Motivasyonunu kısaca anlat..."></textarea>
+          </div>
+          <button class="form-submit" onclick="submitForm()" style="font-size: 18px; padding: 20px;">BAŞVURUYU
+            GÖNDER</button>
+          <div id="form-result" class="form-result"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── MESAİ SECTION ── -->
+    <section id="mesai" class="mesai-section">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom: 30px;">
+        <div>
+          <div class="section-label">Yönetim</div>
+          <h2 class="section-title" style="margin:0">Mesai Takip Sistemi</h2>
+        </div>
+        <div style="display:flex; gap:10px;">
+          <button onclick="backupSystemData()" class="btn-mesai-backup">Veri Yedekle</button>
+        </div>
+      </div>
+
+      <div class="mesai-stats" id="mesai-stats"></div>
+
+      <!-- Login Box -->
+      <div class="mesai-login" id="mesai-login">
+        <div class="section-label" style="margin-bottom:15px">Güvenli Personel Girişi</div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr auto; gap:10px;">
+          <select class="auth-input" id="mesai-select">
+            <option value="">İsminizi Seçin...</option>
+          </select>
+          <input class="auth-input" type="password" id="mesai-pass" placeholder="Şifreniz">
+          <button class="auth-submit" style="margin:0; width: 120px;" onclick="mesaiLogin()">Giriş</button>
+        </div>
+        <div class="auth-status" id="mesai-login-status"></div>
+      </div>
+
+      <!-- Panel (Hidden by default) -->
+      <div class="mesai-panel" id="mesai-panel" style="display:none">
+        <div class="mesai-panel-header">
+          <div>
+            <div class="mesai-panel-name" id="mp-name"></div>
+            <div class="mesai-panel-rank" id="mp-rank"></div>
+          </div>
+          <button class="auth-tab" style="width:auto; padding: 5px 15px;" onclick="mesaiLogout()">ÇIKIŞ YAP</button>
+        </div>
+        <div class="mesai-panel-stats">
+          <div class="mesai-stat-box">
+            <div class="mesai-stat-num" id="mp-total">0s</div>
+            <div class="mesai-stat-label">Toplam Süre</div>
+          </div>
+          <div class="mesai-stat-box">
+            <div class="mesai-stat-num" id="mp-sessions">0</div>
+            <div class="mesai-stat-label">Oturum Sayısı</div>
+          </div>
+          <div class="mesai-stat-box active-box" id="mp-live-box">
+            <div class="mesai-stat-num" id="mp-live">—</div>
+            <div class="mesai-stat-label">Aktif Görev Süresi</div>
+          </div>
+        </div>
+        <div class="mesai-btn-row">
+          <button class="mesai-start-btn" id="mp-start-btn" onclick="mesaiStart()">▶ GÖREVE BAŞLA</button>
+          <button class="mesai-stop-btn" id="mp-stop-btn" onclick="mesaiStop()" style="display:none">■ GÖREVİ
+            BİTİR</button>
+        </div>
+        <div class="mesai-history" id="mp-history"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-logo">LOS SANTOS EMS</div>
+    <p>&copy; 2026 Emergency Medical Department. Tüm Hakları Saklıdır.</p>
+  </footer>
+
+  <!-- ── MODALS ── -->
+
+  <!-- Auth Modal -->
+  <div class="auth-overlay" id="auth-overlay" onclick="if(event.target==this)closeAuthModal()">
+    <div class="auth-box">
+      <div class="auth-logo"><span>EMS TERMINAL ACCESS</span></div>
+      <div class="auth-tabs">
+        <div class="auth-tab" id="tab-login" onclick="switchTab('login')">GİRİŞ</div>
+        <div class="auth-tab" id="tab-register" onclick="switchTab('register')">HESAP OLUŞTUR</div>
+      </div>
+      <div id="auth-form-login">
+        <div class="auth-field">
+          <label>Kullanıcı Adı</label>
+          <input type="text" id="login-user" class="auth-input">
+        </div>
+        <div class="auth-field">
+          <label>Şifre</label>
+          <input type="password" id="login-pass" class="auth-input">
+        </div>
+        <div id="login-status" class="auth-status"></div>
+        <button class="auth-submit" onclick="doLogin()">Sisteme Gir</button>
+      </div>
+      <div id="auth-form-register" style="display:none">
+        <div class="auth-field">
+          <label>Yeni Kullanıcı</label>
+          <input type="text" id="reg-user" class="auth-input">
+        </div>
+        <div class="auth-field">
+          <label>Yeni Şifre</label>
+          <input type="password" id="reg-pass" class="auth-input">
+        </div>
+        <div id="reg-status" class="auth-status"></div>
+        <button class="auth-submit" onclick="doRegister()">Hesap Oluştur</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Post Announcement Modal -->
+  <div class="auth-overlay" id="post-overlay" onclick="if(event.target==this)closePostModal()">
+    <div class="auth-box">
+      <div class="auth-logo"><span>DUYURU PAYLAŞIMI</span></div>
+      <div class="auth-field">
+        <label>Başlık</label>
+        <input type="text" id="p-title" class="auth-input">
+      </div>
+      <div class="auth-field">
+        <label>Kategori</label>
+        <input type="text" id="p-tag" class="auth-input" placeholder="Örn: GENEL, ACİL">
+      </div>
+      <div class="auth-field">
+        <label>İçerik</label>
+        <textarea id="p-body" class="auth-input" style="height:100px; resize:none;"></textarea>
+      </div>
+      <button class="auth-submit" onclick="saveAnnouncement()">Yayınla</button>
+    </div>
+  </div>
+
+  <!-- Add Photo Modal -->
+  <div class="auth-overlay" id="gallery-overlay" onclick="if(event.target==this)closeGalleryModal()">
+    <div class="auth-box">
+      <div class="auth-logo"><span>FOTOĞRAF EKLE</span></div>
+      <div class="auth-field">
+        <label>Görüntü URL (Discord Link vb.)</label>
+        <input type="text" id="g-url" class="auth-input" placeholder="https://...">
+      </div>
+      <div class="auth-field">
+        <label>Alt Yazı / Açıklama</label>
+        <input type="text" id="g-desc" class="auth-input" placeholder="Örn: Operasyonel Birim">
+      </div>
+      <button class="auth-submit" onclick="saveGalleryPhoto()">Kaydet</button>
+    </div>
+  </div>
+  <!-- Gallery Lightbox -->
+  <div class="auth-overlay" id="lightbox-overlay" onclick="if(event.target==this)closeLightbox()">
+    <div class="lightbox-container">
+      <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+      <img src="" id="lightbox-img" alt="Lightbox">
+      <div id="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <!-- Global Verify Modal -->
+  <div class="verify-overlay" id="verify-overlay">
+    <div class="verify-box">
+      <div class="verify-title">YETKİLİ DOĞRULAMA</div>
+      <div class="verify-msg" id="verify-msg">Lütfen şifreyi giriniz</div>
+      <input type="password" class="verify-input" id="verify-pass" placeholder="****">
+      <div class="verify-btns">
+        <button class="verify-btn cancel" onclick="closeVerifyModal(null)">İPTAL</button>
+        <button class="verify-btn confirm" onclick="handleVerifySubmit()">ONAYLA</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Data & Scripts -->
+  <script src="js/personnel_data.js"></script>
+  <script src="js/staff_list.js"></script>
+  <script src="js/app.js"></script>
+  <!-- ── PROFILE MODAL ── -->
+  <div class="profile-modal-overlay" id="profile-modal-overlay" onclick="closeProfileModal()">
+    <div class="profile-modal" onclick="event.stopPropagation()">
+      <div class="profile-photos" id="profile-photos">
+        <!-- Photos here -->
+      </div>
+      <div class="profile-content">
+        <div class="profile-rank" id="profile-rank">RANK</div>
+        <h2 class="profile-name" id="profile-name">NAME</h2>
+        
+        <div class="profile-meta">
+          <div class="meta-item">
+            <label>Yaş</label>
+            <span id="profile-age">25</span>
+          </div>
+          <div class="meta-item">
+            <label>Doğum Yeri</label>
+            <span id="profile-birthplace">Şehir</span>
+          </div>
+          <div class="meta-item">
+            <label>Branş</label>
+            <span id="profile-branch">Branş</span>
+          </div>
+        </div>
+        
+        <div class="profile-bio-title">Hayat Hikayesi</div>
+        <div class="profile-bio" id="profile-bio">
+          Hikaye yükleniyor...
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+
+</html>
